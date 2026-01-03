@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>🏠 健康家园 - 一家三口</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏠 健康家园</h1>
+        <p>阿强、当当与麻薯的健康记录</p>
+    </header>
+
+    <main>
+        <div class="overview-cards">
+            <div class="card">
+                <h3>阿强体重</h3>
+                <p id="my-weight-display">-- kg</p>
+                <small>目标：减脂增肌</small>
+            </div>
+            <div class="card">
+                <h3>当当运动</h3>
+                <p id="dd-exercise-display">-- min</p>
+                <small>韩束大主播辛苦了</small>
+            </div>
+            <div class="card">
+                <h3>麻薯体重</h3>
+                <p>10 kg</p>
+                <small>23年3月14生日</small>
+            </div>
+        </div>
+
+        <section class="input-section">
+            <h2>📝 今日打卡</h2>
+            <div class="form-group">
+                <label>我的体重 (kg):</label>
+                <input type="number" id="myWeight" step="0.1" placeholder="输入今天体重">
+                
+                <label>当当今日运动 (min):</label>
+                <input type="number" id="ddExercise" placeholder="输入运动分钟数">
+                
+                <button onclick="saveData()">点击保存数据</button>
+            </div>
+        </section>
+    </main>
+
+    <scripts rc="script.js"></script>
+</body>
+</html>
+<script>
+    function saveData() {
+        const weight = document.getElementById('myWeight').value;
+        const exercise = document.getElementById('ddExercise').value;
+
+        if (weight) {
+            document.getElementById('my-weight-display').innerText = weight + ' kg';
+        }
+        if (exercise) {
+            document.getElementById('dd-exercise-display').innerText = exercise + ' min';
+        }
+        if (weight || exercise) {
+            alert('✅ 保存成功！阿强加油，为了健康我们要坚持控糖哦！');
+        } else {
+            alert('⚠️ 请先输入一点数据再保存吧~');
+        }
+    }
+    </script>
+</body>
+</html>
